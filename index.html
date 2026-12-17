@@ -79,13 +79,25 @@
       </button>
 
       <div class="flex items-center gap-2 shrink-0">
+        <!-- Intro Page Navigation Links -->
+        <nav id="introNavLinks" class="hidden md:flex items-center gap-5 mr-2">
+          <a href="#intro-why" class="text-xs sm:text-sm font-bold text-mocha hover:text-cocoa transition">서비스 소개</a>
+          <a href="#intro-features" class="text-xs sm:text-sm font-bold text-mocha hover:text-cocoa transition">핵심 기능</a>
+          <a href="#intro-how" class="text-xs sm:text-sm font-bold text-mocha hover:text-cocoa transition">이용 방법</a>
+        </nav>
+
+        <button id="btnStartAppHeader" type="button" onclick="enterDashboardView()"
+          class="px-3.5 py-2 rounded-xl bg-strawberry hover:bg-strawberryDark text-white text-xs sm:text-sm font-bold transition whitespace-nowrap cursor-pointer shadow-sm">
+          서비스 시작하기 →
+        </button>
+
         <button id="btnGoIntro" type="button" onclick="showIntroView()"
           class="hidden px-3 py-2 rounded-xl bg-surface hover:bg-[#F5E6DC] border border-warmBorder text-cocoa text-xs sm:text-sm font-bold transition whitespace-nowrap cursor-pointer">
           소개 페이지
         </button>
 
         <button id="btnOpenPinModal" type="button" onclick="openPinModal()"
-          class="px-3.5 py-2 rounded-xl bg-cocoa hover:bg-[#573D34] text-white text-xs sm:text-sm font-bold transition whitespace-nowrap cursor-pointer">
+          class="hidden px-3.5 py-2 rounded-xl bg-cocoa hover:bg-[#573D34] text-white text-xs sm:text-sm font-bold transition whitespace-nowrap cursor-pointer">
           관리자 모드
         </button>
 
@@ -106,68 +118,134 @@
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
 
     <!-- ==================== INTRO LANDING VIEW (MAIN) ==================== -->
-    <section id="introView" class="space-y-8 sm:space-y-10 fade-in">
-      <!-- Hero Banner -->
-      <div class="bg-surface rounded-[28px] border border-warmBorder p-7 sm:p-12 shadow-soft relative overflow-hidden">
-        <div class="max-w-3xl space-y-5 relative z-10">
-          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F7ECE2] border border-warmBorder text-caramelDark text-xs font-extrabold tracking-wide">
-            One-Data, Two-View · 카페 운영 솔루션
-          </span>
-          <h2 class="text-2xl sm:text-4xl font-extrabold text-cocoa leading-tight tracking-tight">
-            케이크 재고 문의는 줄이고,<br class="hidden sm:inline" />
-            마감 보고와 퇴근은 더 빠르게.
-          </h2>
-          <p class="text-sm sm:text-base text-mocha leading-relaxed">
-            <strong class="text-cocoa">디저트로그(DessertLog)</strong>는 손님들이 매장·포장 잔여 수량을 실시간으로 확인하고,
-            직원·대표님은 비밀번호(PIN)로 보호된 화면에서 재고 관리·마감 보고·업무리스트·요일별 클리닝을 한 번에 처리하는 웹 대시보드입니다.
+    <section id="introView" class="space-y-16 sm:space-y-24 pb-8 fade-in">
+      <!-- Hero Banner (Centered, Clean Gradient) -->
+      <div class="relative rounded-[32px] border border-warmBorder/80 bg-gradient-to-br from-[#FFF4EC] via-[#FFFFFF] to-[#FDECEE] px-6 py-16 sm:px-12 sm:py-24 text-center shadow-soft overflow-hidden">
+        <div class="max-w-3xl mx-auto space-y-6 relative z-10">
+          <p class="text-xs sm:text-sm font-extrabold tracking-[0.18em] text-strawberry uppercase">
+            Your Cafe. Your DessertLog.
           </p>
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+          <h2 class="text-3xl sm:text-5xl font-extrabold text-cocoa leading-[1.2] tracking-tight">
+            남은 디저트는 한눈에,<br />
+            <span class="text-strawberry">마감 보고는 간편하게.</span>
+          </h2>
+          <p class="text-sm sm:text-base text-mocha leading-relaxed max-w-xl mx-auto">
+            업무 중 반복되는 디저트 수량 문의와 마감 때마다 대표님께 드리는 전화 보고로 번거로우셨나요?
+            이제 손님은 실시간으로 매장·포장 수량을 확인하고, 직원은 비밀번호로 보호된 화면에서 마감 보고와 클리닝을 한곳에서 관리하세요.
+          </p>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-3">
             <button type="button" onclick="enterDashboardView()"
-              class="px-6 py-3.5 rounded-2xl bg-cocoa hover:bg-[#573D34] text-white text-sm sm:text-base font-extrabold shadow-soft transition cursor-pointer">
-              실시간 재고 대시보드 열기 →
+              class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-strawberry hover:bg-strawberryDark text-white text-sm sm:text-base font-extrabold shadow-soft transition cursor-pointer">
+              디저트로그 시작하기 ↗
             </button>
-            <button type="button" onclick="openPinModal()"
-              class="px-6 py-3.5 rounded-2xl bg-cream hover:bg-[#F5E6DC] border border-warmBorder text-cocoa text-sm sm:text-base font-bold transition cursor-pointer">
-              관리자 모드 로그인 (PIN)
-            </button>
+            <a href="#intro-features"
+              class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-surface hover:bg-[#F9EFE6] border border-warmBorder text-cocoa text-sm sm:text-base font-bold transition cursor-pointer">
+              주요 기능 살펴보기 →
+            </a>
+          </div>
+          <p class="text-xs text-[#9C8276] pt-2">
+            33종 디저트 실시간 재고 · PIN 보안 마감 보고 · 관리자 테스트 비밀번호: <strong class="text-cocoa">1234</strong>
+          </p>
+        </div>
+      </div>
+
+      <!-- Section 1: 서비스 소개 (Why DessertLog?) -->
+      <div id="intro-why" class="space-y-8 scroll-mt-24">
+        <div class="text-center space-y-3 max-w-2xl mx-auto">
+          <p class="text-xs font-extrabold tracking-[0.16em] text-strawberry uppercase">WHY DESSERTLOG?</p>
+          <h3 class="text-2xl sm:text-4xl font-extrabold text-cocoa leading-tight">
+            놓치는 업무와 업무 보고 전화로<br />
+            퇴근이 늦어지지 않도록.
+          </h3>
+          <p class="text-sm sm:text-base text-mocha">
+            업무 중 잦은 수량 문의와 번거로운 마감 보고 고민을 해결하기 위해 설계되었습니다.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="bg-surface rounded-[24px] border border-warmBorder p-7 shadow-card space-y-3">
+            <p class="text-xs font-extrabold tracking-widest text-[#B5A095]">01 / CALLS</p>
+            <h4 class="text-lg font-extrabold text-cocoa">반복되는 품절 문의 전화</h4>
+            <p class="text-sm text-mocha leading-relaxed">
+              매장·포장 수량을 실시간으로 분리 공개해 손님의 헛걸음과 직원의 전화 응대 부담을 동시에 줄여줍니다.
+            </p>
+          </div>
+          <div class="bg-surface rounded-[24px] border border-warmBorder p-7 shadow-card space-y-3">
+            <p class="text-xs font-extrabold tracking-widest text-[#B5A095]">02 / CLOSING</p>
+            <h4 class="text-lg font-extrabold text-cocoa">길고 복잡한 마감 통화 보고</h4>
+            <p class="text-sm text-mocha leading-relaxed">
+              디저트 잔여 수량, 음료 부자재 발주 체크, 고객·매장 특이사항을 버튼 한 번으로 요약 리포트로 생성합니다.
+            </p>
+          </div>
+          <div class="bg-surface rounded-[24px] border border-warmBorder p-7 shadow-card space-y-3">
+            <p class="text-xs font-extrabold tracking-widest text-[#B5A095]">03 / CHECKLIST</p>
+            <h4 class="text-lg font-extrabold text-cocoa">놓치기 쉬운 업무와 클리닝</h4>
+            <p class="text-sm text-mocha leading-relaxed">
+              오픈·미들·보조 업무와 요일별 클리닝, 앞 타임 누락 사항까지 체계적으로 기록하고 공유합니다.
+            </p>
           </div>
         </div>
       </div>
 
-      <!-- Key Value Cards -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-        <div class="bg-surface rounded-[22px] border border-warmBorder p-6 shadow-card space-y-2.5">
-          <span class="inline-block px-3 py-1 rounded-full bg-mintBg text-mintText text-xs font-extrabold">고객용 화면</span>
-          <h3 class="text-lg font-extrabold text-cocoa">매장·포장 실시간 재고 확인</h3>
-          <p class="text-xs sm:text-sm text-mocha leading-relaxed">
-            로그인 없이 QR코드나 링크로 바로 접속해 33종 디저트의 여유·품절 임박·품절 상태를 확인합니다.
-          </p>
+      <!-- Section 2: 핵심 기능 -->
+      <div id="intro-features" class="space-y-8 scroll-mt-24">
+        <div class="text-center space-y-3 max-w-2xl mx-auto">
+          <p class="text-xs font-extrabold tracking-[0.16em] text-caramel uppercase">CORE FEATURES</p>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-cocoa">하나의 데이터, 두 개의 화면</h3>
+          <p class="text-sm text-mocha">One-Data, Two-View 구조로 손님과 직원·대표님 모두에게 최적화된 화면을 제공합니다.</p>
         </div>
-        <div class="bg-surface rounded-[22px] border border-warmBorder p-6 shadow-card space-y-2.5">
-          <span class="inline-block px-3 py-1 rounded-full bg-butterBg text-butterText text-xs font-extrabold">보안 마감 보고</span>
-          <h3 class="text-lg font-extrabold text-cocoa">전화 보고를 대체하는 리포트</h3>
-          <p class="text-xs sm:text-sm text-mocha leading-relaxed">
-            PIN 번호 인증 후 잔여 수량 자동 집계, 음료 부자재 발주 체크, 고객·매장 특이사항을 한 번에 복사·전송합니다.
-          </p>
-        </div>
-        <div class="bg-surface rounded-[22px] border border-warmBorder p-6 shadow-card space-y-2.5">
-          <span class="inline-block px-3 py-1 rounded-full bg-soldBg text-soldText text-xs font-extrabold">업무·클리닝 관리</span>
-          <h3 class="text-lg font-extrabold text-cocoa">오픈·미들·보조 &amp; 요일별 클리닝</h3>
-          <p class="text-xs sm:text-sm text-mocha leading-relaxed">
-            시간대별 체크리스트와 오븐·선반·트레이·창고·티스테이션 클리닝, 앞 타임 누락 사항까지 체계적으로 기록합니다.
-          </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="bg-surface rounded-[24px] border border-warmBorder p-7 shadow-card space-y-3">
+            <span class="inline-block px-3 py-1 rounded-full bg-mintBg text-mintText text-xs font-extrabold">고객용 화면 (무인증)</span>
+            <h4 class="text-xl font-extrabold text-cocoa">실시간 재고 현황판</h4>
+            <p class="text-sm text-mocha leading-relaxed">
+              QR코드나 링크로 바로 접속해 케이크·휘낭시에·스콘·모찌 등 33종 디저트의 매장·포장 수량과 여유/품절 임박/품절 상태를 확인합니다.
+            </p>
+          </div>
+          <div class="bg-surface rounded-[24px] border border-warmBorder p-7 shadow-card space-y-3">
+            <span class="inline-block px-3 py-1 rounded-full bg-butterBg text-butterText text-xs font-extrabold">관리자용 화면 (PIN 잠금)</span>
+            <h4 class="text-xl font-extrabold text-cocoa">보안 재고 관리 &amp; 마감 보고</h4>
+            <p class="text-sm text-mocha leading-relaxed">
+              4자리 비밀번호로 보호된 전용 화면에서 원터치 재고 수정, 자동 집계 마감 보고서 생성·복사, 업무 체크리스트와 요일별 클리닝을 관리합니다.
+            </p>
+          </div>
         </div>
       </div>
 
-      <!-- Bottom Quick Summary -->
-      <div class="bg-[#F6EAE1] rounded-[22px] border border-warmBorder p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div class="space-y-1">
-          <p class="text-sm font-extrabold text-cocoa">AI데이터기반서비스기획 · 디저트로그(DessertLog)</p>
-          <p class="text-xs text-mocha">Vercel / GitHub Pages 정적 배포 지원 · 관리자 테스트 PIN: <strong class="text-cocoa">1234</strong></p>
+      <!-- Section 3: 이용 방법 -->
+      <div id="intro-how" class="space-y-8 scroll-mt-24">
+        <div class="text-center space-y-3 max-w-2xl mx-auto">
+          <p class="text-xs font-extrabold tracking-[0.16em] text-strawberry uppercase">HOW IT WORKS</p>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-cocoa">간단한 3단계 이용 방법</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="bg-[#FFF4EC] rounded-[24px] border border-warmBorder p-6 space-y-2">
+            <span class="text-2xl font-extrabold text-caramel">1</span>
+            <h4 class="text-base font-extrabold text-cocoa">재고 현황 열기</h4>
+            <p class="text-sm text-mocha">손님은 별도 로그인 없이 대시보드에서 원하는 디저트의 매장·포장 수량을 확인합니다.</p>
+          </div>
+          <div class="bg-[#FFF4EC] rounded-[24px] border border-warmBorder p-6 space-y-2">
+            <span class="text-2xl font-extrabold text-strawberry">2</span>
+            <h4 class="text-base font-extrabold text-cocoa">PIN 입력 후 관리자 진입</h4>
+            <p class="text-sm text-mocha">직원은 상단 관리자 모드에서 비밀번호(1234)를 입력해 수량을 수정하고 업무를 체크합니다.</p>
+          </div>
+          <div class="bg-[#FFF4EC] rounded-[24px] border border-warmBorder p-6 space-y-2">
+            <span class="text-2xl font-extrabold text-cocoa">3</span>
+            <h4 class="text-base font-extrabold text-cocoa">마감 보고서 복사·전송</h4>
+            <p class="text-sm text-mocha">마감 시 자동 집계된 리포트와 누락 사항을 한 번에 복사해 대표님께 간편하게 공유합니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom CTA Banner -->
+      <div class="bg-cocoa text-white rounded-[28px] p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6 shadow-soft">
+        <div class="space-y-1.5">
+          <p class="text-xs font-bold text-[#F5C5B8] uppercase tracking-wider">Ready to Start?</p>
+          <h3 class="text-xl sm:text-2xl font-extrabold">지금 바로 디저트로그 대시보드를 열어보세요</h3>
+          <p class="text-xs sm:text-sm text-[#E2D3CB]">AI데이터기반서비스기획 · Vercel / GitHub Pages 정적 배포 지원</p>
         </div>
         <button type="button" onclick="enterDashboardView()"
-          class="self-start sm:self-auto px-5 py-2.5 rounded-xl bg-caramel hover:bg-caramelDark text-white text-xs sm:text-sm font-bold transition cursor-pointer whitespace-nowrap">
-          대시보드 바로가기
+          class="self-start sm:self-auto px-7 py-3.5 rounded-2xl bg-strawberry hover:bg-strawberryDark text-white text-sm font-extrabold transition cursor-pointer whitespace-nowrap shadow-md">
+          앱 시작하기 →
         </button>
       </div>
     </section>
@@ -772,9 +850,11 @@
       document.getElementById('introView').classList.remove('hidden');
       document.getElementById('clientView').classList.add('hidden');
       document.getElementById('adminView').classList.add('hidden');
+      document.getElementById('introNavLinks').classList.remove('hidden');
+      document.getElementById('introNavLinks').classList.add('md:flex');
+      document.getElementById('btnStartAppHeader').classList.remove('hidden');
       document.getElementById('btnGoIntro').classList.add('hidden');
-      document.getElementById('btnOpenPinModal').classList.remove('hidden');
-      document.getElementById('btnOpenPinModal').textContent = adminUnlocked ? '관리자 복귀' : '관리자 모드';
+      document.getElementById('btnOpenPinModal').classList.add('hidden');
       document.getElementById('adminHeaderActions').classList.add('hidden');
       document.getElementById('adminHeaderActions').classList.remove('flex');
       document.getElementById('headerSubtitle').textContent = '케이크·디저트 카페 실시간 재고 및 마감 보고 솔루션';
@@ -785,6 +865,9 @@
       document.getElementById('introView').classList.add('hidden');
       document.getElementById('clientView').classList.remove('hidden');
       document.getElementById('adminView').classList.add('hidden');
+      document.getElementById('introNavLinks').classList.add('hidden');
+      document.getElementById('introNavLinks').classList.remove('md:flex');
+      document.getElementById('btnStartAppHeader').classList.add('hidden');
       document.getElementById('btnGoIntro').classList.remove('hidden');
       document.getElementById('btnOpenPinModal').classList.remove('hidden');
       document.getElementById('btnOpenPinModal').textContent = adminUnlocked ? '관리자 복귀' : '관리자 모드';
@@ -980,6 +1063,9 @@
       document.getElementById('introView').classList.add('hidden');
       document.getElementById('clientView').classList.add('hidden');
       document.getElementById('adminView').classList.remove('hidden');
+      document.getElementById('introNavLinks').classList.add('hidden');
+      document.getElementById('introNavLinks').classList.remove('md:flex');
+      document.getElementById('btnStartAppHeader').classList.add('hidden');
       document.getElementById('btnGoIntro').classList.remove('hidden');
       document.getElementById('btnOpenPinModal').classList.add('hidden');
       document.getElementById('adminHeaderActions').classList.remove('hidden');
